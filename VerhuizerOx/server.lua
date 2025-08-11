@@ -1,0 +1,6 @@
+RegisterNetEvent('verhuizer:server:spawncar')
+AddEventHandler('verhuizer:server:spawncar', function()
+    local vehicle = CreateVehicle(GetHashKey(Config.carname), Config.carspawncoords, Config.carspawnheading, true, false)
+    SetPedIntoVehicle(GetPlayerPed(source), vehicle, -1)
+    TriggerClientEvent('verhuizer:client:registercar', source, vehicle)
+end)
